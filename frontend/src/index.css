@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --px-bg: #0a0e17;
+  --px-surface: #111827;
+  --px-border: #1e293b;
+  --px-cyan: #00f0ff;
+  --px-orange: #ff6b35;
+  --px-red: #ff3366;
+  --px-green: #00ff88;
+  --px-purple: #a855f7;
+  --px-amber: #fbbf24;
+  --px-glow: 0 0 20px rgba(0, 240, 255, 0.15);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--px-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--px-bg); }
+::-webkit-scrollbar-thumb { background: var(--px-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+/* HUD Panel */
+.hud-panel {
+  background: rgba(17, 24, 39, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--px-border);
+  border-radius: 12px;
+  box-shadow: var(--px-glow);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.hud-panel:hover {
+  border-color: rgba(0, 240, 255, 0.3);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+}
+
+/* Glow effects */
+.glow-cyan { text-shadow: 0 0 10px rgba(0, 240, 255, 0.5); }
+.glow-orange { text-shadow: 0 0 10px rgba(255, 107, 53, 0.5); }
+.glow-red { text-shadow: 0 0 10px rgba(255, 51, 102, 0.5); }
+.glow-green { text-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+
+/* Pulse animation for active nervous system indicator */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 240, 255, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.6); }
+}
+.pulse-active { animation: pulse-glow 2s ease-in-out infinite; }
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Hex grid background */
+.hex-bg {
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(0, 240, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(168, 85, 247, 0.03) 0%, transparent 50%);
+}
+
+/* Entropy waveform animation */
+@keyframes entropy-pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+
+.phenotype-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
